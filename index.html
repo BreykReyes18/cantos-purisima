@@ -235,7 +235,7 @@ function lyrHTML(l){const ps=l.trim().split(/\n\s*\n/).flatMap(p=>p.split(/\n(?=
  const coro=ps.find(p=>p.c);let h='',seen=false;
  ps.forEach((p,i)=>{if(p.c){seen=true;h+=`<div class="clab">Coro</div><p class="coro">${esc(p.t)}</p>`;return}
   h+=`<p>${esc(p.t)}</p>`;
-  if(coro&&!(ps[i+1]&&ps[i+1].c))h+=`<button class="rep" aria-expanded="false"><span>↻ Coro</span><small>toca para ver</small></button><p class="coro rp" hidden>${esc(coro.t)}</p>`});
+  if(coro&&!(ps[i+1]&&ps[i+1].c))h+=`<div class="clab">↻ Coro</div><p class="coro rp">${esc(coro.t)}</p>`});
  return h}
 function openSong(i,push=true){cur=i;const s=songs[i];document.body.classList.add('reading');
  $('#sNum').textContent=`Canto ${i+1} de ${songs.length}`;$('#sTitle').textContent=s.t;
