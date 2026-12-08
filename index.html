@@ -89,6 +89,7 @@ button{font:inherit;color:inherit}
 .folleto{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);background:var(--pn);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:18px;padding:12px 14px;margin-bottom:14px;min-height:64px}
 .folleto .fi{width:42px;height:42px;border-radius:12px;background:var(--cel2);color:var(--cel);display:grid;place-items:center;flex:none}.folleto .fi svg{width:24px;height:24px}
 .folleto b{display:block;font-size:17px}.folleto small{color:var(--mut);font-size:14px}.folleto .go{margin-left:auto;color:var(--cel);font-weight:700;white-space:nowrap}
+.stale{display:flex;flex-direction:column;gap:6px;background:light-dark(#fff6dc,#2a2414);border:1px solid var(--gold);border-radius:18px;padding:14px;margin-bottom:14px}.stale[hidden]{display:none}.stale span{color:var(--mut);font-size:15px}.stale .btn{align-self:flex-start;margin-top:4px}
 .empty{color:var(--mut);text-align:center;padding:40px 0;grid-column:1/-1}
 .foot{text-align:center;color:var(--mut);font-size:13px;padding:10px 16px 30px}
 </style>
@@ -97,6 +98,7 @@ button{font:inherit;color:inherit}
     <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Buscar canto por nombre o palabra" aria-label="Buscar canto"></label>
     <div class="bar"><small id="count"></small><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="pdfBtn">Cargar PDF del folleto</button><input type="file" id="pdfIn" accept="application/pdf,.pdf" hidden></span></div>
     <a class="folleto" href="https://s3.laprensani.com/wp-content/uploads/2021/11/Novena_LP2021_compressed.pdf" target="_blank" rel="noopener"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></span><span><b>Folleto de la Novena (PDF)</b><small>Novena completa con todos los cantos · La Prensa</small></span><span class="go">Abrir ↗</span></a>
+    <div class="stale" id="stale" hidden><b>Hay una versión mejorada de los cantos.</b><span>Vuelve a cargar el PDF del folleto para que se acomoden bien.</span><button class="btn" id="staleBtn">Cargar PDF otra vez</button></div>
     <div class="grid" id="grid"></div>
   </div>
   <div class="foot">© 2026 · Creado por Ing. Brandon Isaac Cruz Reyes</div>
@@ -205,7 +207,7 @@ const ICONS=[
 '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>',
 '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="18" r="2.7"/><circle cx="17.5" cy="16" r="2.7"/></svg>'];
 const BASE=['Petición','Salve Azucena','Pues Concebida','Dulces Himnos','Salve, Salve, Cantando a María','¡Oh Virgen de Concepción!','Sale al mundo con grata sonrisa','Por eso el cristianismo','Tu gloria, tu gloria','Salve Virgen Bella','Toda hermosa','Quisiera del ave','Virgencita incomparable','Diciembre alegre','Del cielo ha bajado','Los cielos, la tierra','Hermosa doncella','Eres tú pastora','El Ave María','Adiós Reina del cielo','Alabado'];
-const KEY='purisima-cantos-v1',PK='purisima-prefs-v1';
+const PV=3;const KEY='purisima-cantos-v1',PK='purisima-prefs-v1';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[¡!¿?,.;:«»"]/g,'').replace(/\s+/g,' ').trim().toLowerCase();
@@ -222,7 +224,7 @@ function isDark(){if(prefs.theme)return prefs.theme==='dark';const t=document.do
 function applyTheme(){if(prefs.theme)document.documentElement.dataset.mode=prefs.theme;else delete document.documentElement.dataset.mode;document.querySelectorAll('.theme').forEach(b=>b.innerHTML=isDark()?SUN:MOON);const m=document.querySelector('meta[name=theme-color]');}
 function toggleTheme(){prefs.theme=isDark()?'light':'dark';saveP();applyTheme()}
 function matches(s,q){if(!q)return true;const n=norm(q);return norm(s.t).includes(n)||norm(s.l).includes(n)}
-function renderGrid(){const q=$('#q').value;const list=songs.map((s,i)=>({s,i})).filter(x=>matches(x.s,q));
+function renderGrid(){const has=songs.some(x=>x.l.trim());$('#stale').hidden=!(has&&(prefs.pv||0)<PV);const q=$('#q').value;const list=songs.map((s,i)=>({s,i})).filter(x=>matches(x.s,q));
  const withL=songs.filter(s=>s.l.trim()).length;$('#count').textContent=`${songs.length} cantos · ${withL} con letra`;
  $('#grid').innerHTML=list.map(({s,i})=>`<button class="card" data-i="${i}"><span class="n">${i+1}</span><span class="ic">${ICONS[i%ICONS.length]}</span><h3>${esc(s.t)}</h3><small class="${s.l.trim()?'':'pend'}">${s.l.trim()?firstLine(s.l):'Carga el PDF del folleto'}</small></button>`).join('')||'<div class="empty">No encontré cantos con esa búsqueda.</div>';
  document.querySelectorAll('.card').forEach(c=>c.onclick=()=>openSong(+c.dataset.i))}
@@ -288,8 +290,8 @@ async function pdfText(file){const lib=await pdfLib();const doc=await lib.getDoc
 function distribute(text){const lines=text.replace(/\r/g,'').split('\n');const idx=new Map(songs.map((s,i)=>[norm(s.t),i]));let at=-1;const buf={};
  for(const ln of lines){const k=norm(ln.replace(/^\s*\d+[\).-]?\s*/,''));if(k&&idx.has(k)&&idx.get(k)!==at){at=idx.get(k);buf[at]=[];continue}if(at>=0)buf[at].push(ln)}
  let n=0;for(const [i,arr] of Object.entries(buf)){const txt=arr.join('\n').replace(/\n{3,}/g,'\n\n').replace(/^\s*\n+|\n+\s*$/g,'');if(txt.trim()){songs[i].l=txt;n++}}
- save();renderGrid();if(cur>=0)openSong(cur,false);return n}
-$('#pdfBtn').onclick=()=>$('#pdfIn').click();
+ prefs.pv=PV;saveP();save();renderGrid();if(cur>=0)openSong(cur,false);return n}
+$('#pdfBtn').onclick=()=>$('#pdfIn').click();$('#staleBtn').onclick=()=>$('#pdfIn').click();
 $('#pdfIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const b=$('#pdfBtn');const old=b.textContent;b.disabled=true;b.textContent='Leyendo PDF…';
  try{const n=distribute(await pdfText(f));toast(n?`Listo: ${n} cantos con letra`:'No encontré los nombres de los cantos en ese PDF')}catch(err){toast('No pude leer ese PDF. Prueba con «Pegar letras».')}
  b.disabled=false;b.textContent=old};
