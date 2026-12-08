@@ -269,14 +269,22 @@ async function pdfText(file){const lib=await pdfLib();const doc=await lib.getDoc
   const all=toRows(items).filter(r=>!/^\d+$/.test(r.t));
   let seg=[];const segs=[];for(const r of all){if(titles.has(norm(r.t))){if(seg.length)segs.push(seg);segs.push({title:r.t});seg=[]}else seg.push(r)}if(seg.length)segs.push(seg);
   for(const sg of segs){if(sg.title){out.push(sg.title);continue}
-   const its=sg.flatMap(r=>r.its);const leftX=Math.min(...its.map(i=>i.x));
-   const L=its.filter(i=>i.x<mid-8),R=its.filter(i=>i.x>=mid-8);
-   const shared=R.filter(r=>L.some(l=>Math.abs(l.y-r.y)<3&&Math.abs(l.x-leftX)<=12)).length;
-   if(shared<3){emit(sg);continue}
-   const body=L.filter(i=>Math.abs(i.x-leftX)<=12);const bodyTop=Math.max(...body.map(i=>i.y)),bodyBot=Math.min(...body.map(i=>i.y));
-   const C=L.filter(i=>Math.abs(i.x-leftX)>12);const Ctop=C.filter(i=>i.y>bodyTop),Cbot=C.filter(i=>i.y<bodyBot),Cin=C.filter(i=>i.y<=bodyTop&&i.y>=bodyBot);
-   if(Ctop.length)emit(toRows(Ctop));emit(toRows(body.concat(Cin)));emit(toRows(R));if(Cbot.length)emit(toRows(Cbot))}}
- return out.join('\n')}
+   const its=sg.flatMap(r=>r.its);const hist={};its.forEach(i=>{const k=Math.round(i.x/4)*4;hist[k]=(hist[k]||0)+1});
+   let starts=Object.keys(hist).map(Number).filter(k=>hist[k]>=3).sort((a,b)=>a-b);const m=[];starts.forEach(x=>{if(!m.length||x-m[m.length-1]>15)m.push(x)});starts=m;
+   const near=(i,c)=>Math.abs(i.x-c)<=6;
+   starts=starts.filter(c=>{const mine=its.filter(i=>near(i,c));return starts.length===1||mine.filter(i=>its.some(o=>!near(o,c)&&starts.some(c2=>c2!==c&&near(o,c2))&&Math.abs(o.y-i.y)<3)).length>=3});
+   if(starts.length<2){emit(sg);continue}
+   const bodyIts=its.filter(i=>starts.some(c=>near(i,c)));const multi=bodyIts.filter(i=>bodyIts.some(o=>o!==i&&Math.abs(o.y-i.y)<3&&Math.abs(o.x-i.x)>15));const top=Math.max(...multi.map(i=>i.y)),bot=Math.min(...bodyIts.map(i=>i.y));
+   const Ctop=its.filter(i=>i.y>top+2),Cbot=its.filter(i=>i.y<bot-2),body=its.filter(i=>i.y<=top+2&&i.y>=bot-2);
+   const cols=starts.map(()=>[]);body.forEach(i=>{let k=0;starts.forEach((c,j)=>{if(i.x>=c-6)k=j});cols[k].push(i)});
+   if(Ctop.length)emit(toRows(Ctop));cols.forEach(c=>{if(c.length)emit(toRows(c))});if(Cbot.length)emit(toRows(Cbot))}}
+ const L=[];for(const ln of out){const t=ln.trim();const prev=L.length?L[L.length-1]:'';
+  if(t&&/^[a-zñáéíóúü]/.test(t)&&L.length>1&&L[L.length-1]===''&&L[L.length-2]!==''&&!/[.!?)]$/.test(L[L.length-2])){L.pop();L.push(t);continue}
+  L.push(t)}
+ const st=[];let cur=[];const flush=()=>{if(cur.length){st.push(cur);cur=[]}};
+ for(const t of L){if(!t){flush();st.push(null);continue}cur.push(t)}flush();
+ for(const S of st){if(!S)continue;for(let i=S.length-1;i>0&&S.length>4;i--){if(!/\s/.test(S[i])&&!titles.has(norm(S[i]))&&!/[.,;:!?)\]»]$/.test(S[i-1])){S[i-1]+=' '+S[i];S.splice(i,1)}}}
+ return st.map(S=>S?S.join('\n'):'').join('\n').replace(/\n{3,}/g,'\n\n')}
 function distribute(text){const lines=text.replace(/\r/g,'').split('\n');const idx=new Map(songs.map((s,i)=>[norm(s.t),i]));let at=-1;const buf={};
  for(const ln of lines){const k=norm(ln.replace(/^\s*\d+[\).-]?\s*/,''));if(k&&idx.has(k)&&idx.get(k)!==at){at=idx.get(k);buf[at]=[];continue}if(at>=0)buf[at].push(ln)}
  let n=0;for(const [i,arr] of Object.entries(buf)){const txt=arr.join('\n').replace(/\n{3,}/g,'\n\n').replace(/^\s*\n+|\n+\s*$/g,'');if(txt.trim()){songs[i].l=txt;n++}}
