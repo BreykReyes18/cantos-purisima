@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cantos a la Purísima</title>
+<meta name="claude:search" content="Cancionero móvil de los cantos de la novena de la Purísima y la Gritería de Nicaragua. Se buscan los cantos en tarjetas pequeñas, se abren para leer la letra en letra grande y un menú lateral oculto permite saltar entre cantos. Tiene modo claro y oscuro y tamaño de letra ajustable.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE devocional y sereno · IDEA cancionero de bolsillo de la novena · PICTURE la lira-lirio y el manto celeste · COLOUR celeste mariano, blanco, oro · TYPE Lora títulos, Atkinson Hyperlegible letras · LAYOUT una columna móvil, 2–3 tarjetas por fila */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f8fd,#0b1426);--pn:light-dark(#ffffff,#13203a);--ink:light-dark(#14223b,#eef3fb);--mut:light-dark(#5b6b86,#9fb0cc);
+--line:light-dark(#dde7f3,#22314f);--cel:light-dark(#2f7fd1,#7fb8f0);--cel2:light-dark(#e4f0fc,#182a4a);--gold:light-dark(#b8860b,#e6c15a);--man:light-dark(#3b8fe0,#1e3f70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-mode=light]{color-scheme:light!important}:root[data-mode=dark]{color-scheme:dark!important}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3{font-family:Lora,Georgia,serif;line-height:1.15;margin:0}
+button{font:inherit;color:inherit}
+.ib{border:0;background:var(--cel2);width:44px;height:44px;border-radius:14px;display:grid;place-items:center;cursor:pointer;flex:none}
+.ib svg{width:22px;height:22px}
+.ib:focus-visible,.card:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{border:0;cursor:pointer;border-radius:14px;padding:12px 18px;font-weight:700;background:var(--cel);color:light-dark(#fff,#0b1426);min-height:44px}
+.btn.soft{background:var(--cel2);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;background:linear-gradient(170deg,var(--man),light-dark(#6fb2ee,#0f2547));color:#fff;padding:calc(env(safe-area-inset-top) + 18px) 20px 70px;overflow:hidden;border-radius:0 0 34px 34px}
+.hero .top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
+.hero .top .ib{background:rgba(255,255,255,.18);color:#fff}
+.hero h1{font-size:clamp(32px,8vw,46px);margin-top:18px;position:relative;z-index:2;max-width:12ch}
+.hero p{margin:8px 0 0;opacity:.92;position:relative;z-index:2;font-size:17px}
+.grito{display:inline-block;margin-top:14px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:8px 14px;border-radius:999px;font-size:15px;position:relative;z-index:2}
+.grito b{color:#ffe28a}
+.halo{position:absolute;right:-50px;top:10px;width:250px;height:250px;z-index:1;opacity:.95}
+.stars i{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.7;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15}}
+</style>
+<header class="hero" id="hero">
+  <div class="stars" aria-hidden="true"><i style="left:12%;top:22%"></i><i style="left:40%;top:12%;animation-delay:1s"></i><i style="left:62%;top:30%;animation-delay:2s"></i><i style="left:25%;top:70%;animation-delay:.5s"></i><i style="left:85%;top:80%;animation-delay:1.5s"></i></div>
+  <svg class="halo" viewBox="0 0 200 200" aria-hidden="true">
+    <defs><radialGradient id="g1"><stop offset="0" stop-color="#fff6cf" stop-opacity=".95"/><stop offset=".6" stop-color="#ffe28a" stop-opacity=".25"/><stop offset="1" stop-color="#ffe28a" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="100" cy="100" r="98" fill="url(#g1)"/>
+    <g fill="#ffe28a">
+      <g id="st"><path d="M100 14l3 8 8 .5-6 5 2 8-7-4.5-7 4.5 2-8-6-5 8-.5z"/></g>
+      <use href="#st" transform="rotate(30 100 100)"/><use href="#st" transform="rotate(60 100 100)"/><use href="#st" transform="rotate(90 100 100)"/><use href="#st" transform="rotate(120 100 100)"/><use href="#st" transform="rotate(150 100 100)"/><use href="#st" transform="rotate(180 100 100)"/><use href="#st" transform="rotate(210 100 100)"/><use href="#st" transform="rotate(240 100 100)"/><use href="#st" transform="rotate(270 100 100)"/><use href="#st" transform="rotate(300 100 100)"/><use href="#st" transform="rotate(330 100 100)"/>
+    </g>
+    <g transform="translate(100 104)">
+      <path d="M0 52 C-2 20 -2 -6 0 -26" stroke="#e9fff0" stroke-width="3" fill="none"/>
+      <path d="M0 -26 C-18 -34 -26 -50 -14 -64 C-8 -48 -2 -40 0 -26Z" fill="#fff"/>
+      <path d="M0 -26 C18 -34 26 -50 14 -64 C8 -48 2 -40 0 -26Z" fill="#fff"/>
+      <path d="M0 -26 C-6 -46 -4 -62 0 -72 C4 -62 6 -46 0 -26Z" fill="#f2f6ff"/>
+      <path d="M0 18 C-14 10 -26 14 -32 4 C-18 2 -8 6 0 18Z" fill="#cfeedd"/>
+      <path d="M0 30 C14 22 26 26 32 16 C18 14 8 18 0 30Z" fill="#cfeedd"/>
+      <circle cx="0" cy="-30" r="3" fill="#ffd54a"/>
+    </g>
+  </svg>
+  <div class="top"><span style="font-weight:700;letter-spacing:.02em;font-size:15px">Novena · Gritería</span><button class="ib theme" aria-label="Cambiar modo claro u oscuro"></button></div>
+  <h1>Cantos a la Purísima</h1>
+  <p>Busca tu canto y ábrelo para cantarlo con letra grande.</p>
+  <span class="grito">¿Quién causa tanta alegría? <b>¡La Concepción de María!</b></span>
+</header>
+
+<style>
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+.search{display:block;position:relative;margin:-28px 0 16px;z-index:3}
+.search input{width:100%;height:56px;border-radius:18px;border:1px solid var(--line);background:var(--pn);color:var(--ink);font:inherit;font-size:17px;padding:0 16px 0 50px;box-shadow:0 10px 30px light-dark(rgba(30,80,150,.12),rgba(0,0,0,.35));outline:none}
+.search input:focus{border-color:var(--cel)}
+.search svg{position:absolute;left:16px;top:17px;width:22px;height:22px;color:var(--mut)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:4px 2px 12px;flex-wrap:wrap}
+.bar small{color:var(--mut);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-bottom:30px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{position:relative;text-align:left;border:1px solid var(--line);background:var(--pn);border-radius:20px;padding:14px 14px 16px;cursor:pointer;min-height:132px;display:flex;flex-direction:column;gap:8px;transition:transform .15s,box-shadow .15s;overflow:hidden}
+.card:active{transform:scale(.97)}
+.card::after{content:"";position:absolute;right:-30px;bottom:-30px;width:90px;height:90px;border-radius:50%;background:var(--cel2)}
+.card .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--cel2);color:var(--cel);position:relative;z-index:1}
+.card .ic svg{width:24px;height:24px}
+.card .n{position:absolute;right:12px;top:10px;font-weight:700;color:var(--gold);font-size:14px;z-index:1}
+.card h3{font-size:18px;position:relative;z-index:1}
+.card small{color:var(--mut);font-size:13px;position:relative;z-index:1;margin-top:auto}
+.card small.pend{color:var(--gold)}
+.folleto{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);background:var(--pn);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:18px;padding:12px 14px;margin-bottom:14px;min-height:64px}
+.folleto .fi{width:42px;height:42px;border-radius:12px;background:var(--cel2);color:var(--cel);display:grid;place-items:center;flex:none}.folleto .fi svg{width:24px;height:24px}
+.folleto b{display:block;font-size:17px}.folleto small{color:var(--mut);font-size:14px}.folleto .go{margin-left:auto;color:var(--cel);font-weight:700;white-space:nowrap}
+.empty{color:var(--mut);text-align:center;padding:40px 0;grid-column:1/-1}
+.foot{text-align:center;color:var(--mut);font-size:13px;padding:10px 16px 30px}
+</style>
+<main id="home">
+  <div class="wrap">
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Buscar canto por nombre o palabra" aria-label="Buscar canto"></label>
+    <div class="bar"><small id="count"></small><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="pdfBtn">Cargar PDF del folleto</button><input type="file" id="pdfIn" accept="application/pdf,.pdf" hidden></span></div>
+    <a class="folleto" href="https://s3.laprensani.com/wp-content/uploads/2021/11/Novena_LP2021_compressed.pdf" target="_blank" rel="noopener"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></span><span><b>Folleto de la Novena (PDF)</b><small>Novena completa con todos los cantos · La Prensa</small></span><span class="go">Abrir ↗</span></a>
+    <div class="grid" id="grid"></div>
+  </div>
+  <div class="foot">© 2026 · Creado por Ing. Brandon Isaac Cruz Reyes</div>
+</main>
+
+<style>
+.reader{display:none;min-height:100vh}
+body.reading .reader{display:block}body.reading #home,body.reading .hero{display:none}
+.rtop{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;display:flex;gap:8px;align-items:center}
+.rtop .sp{flex:1}
+.rtop .ib{background:var(--pn);border:1px solid var(--line)}
+.sz{display:flex;gap:6px}.sz .ib{font-weight:700;font-size:15px}
+.song{max-width:720px;margin:0 auto;padding:22px 20px 40px}
+.song .num{color:var(--gold);font-weight:700;font-size:15px;letter-spacing:.04em}
+.song h2{font-size:clamp(28px,7vw,38px);margin:4px 0 20px}
+.lyr{font-size:var(--fs,22px);line-height:1.65}
+.lyr p{margin:0 0 1.1em;white-space:pre-line}
+.lyr p.coro{border-left:4px solid var(--gold);padding:4px 0 4px 14px;font-weight:700;background:light-dark(#fff9e8,#1d2433);border-radius:0 12px 12px 0}
+.clab{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+.rep{display:flex;align-items:center;gap:10px;width:100%;border:1px dashed var(--gold);background:light-dark(#fffbef,#1b2232);color:var(--gold);border-radius:12px;padding:8px 14px;margin:-.3em 0 1.1em;cursor:pointer;font-weight:700;font-size:max(16px,calc(var(--fs,22px)*.8));min-height:44px;text-align:left}
+.rep small{margin-left:auto;font-weight:400;font-size:13px;color:var(--mut)}
+.coro.rp{margin-top:-.6em}
+.nolyr{border:2px dashed var(--line);border-radius:20px;padding:26px 20px;text-align:center;color:var(--mut);font-size:17px}
+.nolyr .btn{margin-top:14px}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:720px;margin:0 auto;padding:0 20px 20px}
+.pager button{border:1px solid var(--line);background:var(--pn);border-radius:16px;padding:12px 14px;cursor:pointer;text-align:left;min-height:64px}
+.pager button small{display:block;color:var(--mut);font-size:13px}
+.pager button b{font-size:16px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pager .nx{text-align:right}
+.edit{display:block;margin:0 auto 30px;max-width:720px;width:calc(100% - 40px)}
+</style>
+<section class="reader" id="reader" aria-live="polite">
+  <div class="rtop">
+    <button class="ib" id="menuBtn" aria-label="Abrir menú de cantos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <button class="ib" id="homeBtn" aria-label="Volver al inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></button>
+    <span class="sp"></span>
+    <div class="sz"><button class="ib" id="aMinus" aria-label="Letra más pequeña">A−</button><button class="ib" id="aPlus" aria-label="Letra más grande">A+</button></div>
+    <button class="ib theme" aria-label="Cambiar modo claro u oscuro"></button>
+  </div>
+  <article class="song"><div class="num" id="sNum"></div><h2 id="sTitle"></h2><div class="lyr" id="sLyr"></div></article>
+  <div class="pager"><button id="prev"><small>← Anterior</small><b id="prevT"></b></button><button class="nx" id="next"><small>Siguiente →</small><b id="nextT"></b></button></div>
+  <button class="btn soft edit" id="editBtn">Editar letra de este canto</button>
+  <div class="foot">© 2026 · Creado por Ing. Brandon Isaac Cruz Reyes</div>
+</section>
+
+<style>
+.shade{position:fixed;inset:0;background:rgba(5,12,28,.5);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+.shade.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:min(340px,86vw);background:var(--pn);z-index:41;transform:translateX(-105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);box-shadow:10px 0 40px rgba(0,0,0,.2)}
+.drawer.on{transform:none}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px}
+.dh h3{font-size:22px}
+.ds{margin:6px 16px 10px;position:relative}
+.ds input{width:100%;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px;padding:0 14px;outline:none}
+.dl{overflow:auto;flex:1;padding:0 10px 20px}
+.dl button{display:flex;gap:12px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:12px 10px;border-radius:12px;cursor:pointer;font-size:17px;min-height:48px}
+.dl button span{color:var(--gold);font-weight:700;width:26px;flex:none;font-size:15px}
+.dl button.on{background:var(--cel2);color:var(--cel);font-weight:700}
+</style>
+<div class="shade" id="shade"></div>
+<nav class="drawer" id="drawer" aria-label="Lista de cantos">
+  <div class="dh"><h3>Cantos</h3><button class="ib" id="closeD" aria-label="Cerrar menú">✕</button></div>
+  <div class="ds"><input id="dq" type="search" placeholder="Buscar rápido" aria-label="Buscar en el menú"></div>
+  <div class="dl" id="dl"></div>
+</nav>
+
+<style>
+.modal{position:fixed;inset:0;z-index:60;background:rgba(5,12,28,.55);display:none;align-items:flex-end;justify-content:center}
+.modal.on{display:flex}
+.sheet{background:var(--pn);width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+@media(min-width:720px){.modal{align-items:center}.sheet{border-radius:26px}}
+.sheet h3{font-size:24px;margin-bottom:6px}
+.sheet p{color:var(--mut);font-size:15px;margin:0 0 12px}
+.sheet label{display:block;font-size:14px;color:var(--mut);margin:12px 0 6px;font-weight:700}
+.sheet input,.sheet textarea{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:12px 14px;font:inherit;font-size:17px;outline:none}
+.sheet textarea{min-height:42vh;resize:vertical;line-height:1.5}
+.sheet input:focus,.sheet textarea:focus{border-color:var(--cel)}
+.row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.row .del{margin-right:auto;background:light-dark(#fde8e8,#3a1d24);color:light-dark(#b42318,#ffb4ab)}
+.tip{background:var(--cel2);border-radius:14px;padding:10px 14px;font-size:15px;color:var(--ink);margin-top:10px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:700;opacity:0;transition:.25s;z-index:80;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<div class="modal" id="edM" role="dialog" aria-modal="true" aria-labelledby="edT"><div class="sheet">
+  <h3 id="edT">Editar canto</h3>
+  <label for="edName">Nombre del canto</label><input id="edName">
+  <label for="edTxt">Letra</label><textarea id="edTxt" placeholder="Escribe o pega la letra aquí.&#10;&#10;Deja una línea en blanco entre estrofas.&#10;Empieza una estrofa con «Coro:» para resaltarla."></textarea>
+  <div class="row"><button class="btn del" id="edDel">Eliminar</button><button class="btn soft" id="edCancel">Cancelar</button><button class="btn" id="edSave">Guardar</button></div>
+</div></div>
+
+
+
+<div class="modal" id="cfM" role="dialog" aria-modal="true"><div class="sheet" style="max-width:420px">
+  <h3>¿Eliminar este canto?</h3><p id="cfTxt"></p>
+  <div class="row"><button class="btn soft" id="cfNo">Cancelar</button><button class="btn del" style="margin-right:0" id="cfYes">Eliminar</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const ICONS=[
+'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.3L21 9l-5 4.4L17.5 20 12 16.6 6.5 20 8 13.4 3 9l6.6-.7z"/></svg>',
+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21V11"/><path d="M12 11C8 9 6.5 5.5 8.5 3c1 2.6 2.5 4.6 3.5 8zM12 11c4-2 5.5-5.5 3.5-8-1 2.6-2.5 4.6-3.5 8z" fill="currentColor"/><path d="M12 16c-2.5-1.5-5-1-6 .5 2 .8 4 .6 6-.5zM12 18c2.5-1.5 5-1 6 .5-2 .8-4 .6-6-.5z"/></svg>',
+'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 8l4.5 3L12 4l4.5 7L21 8l-2 11H5z"/></svg>',
+'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.3-9.2C1.3 8.2 3.7 4.5 7.3 4.5c2 0 3.6 1.1 4.7 2.7 1.1-1.6 2.7-2.7 4.7-2.7 3.6 0 6 3.7 4.6 7.3C19.5 16.4 12 21 12 21z"/></svg>',
+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>',
+'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="18" r="2.7"/><circle cx="17.5" cy="16" r="2.7"/></svg>'];
+const BASE=['Petición','Salve Azucena','Pues Concebida','Dulces Himnos','Salve, Salve, Cantando a María','¡Oh Virgen de Concepción!','Sale al mundo con grata sonrisa','Por eso el cristianismo','Tu gloria, tu gloria','Salve Virgen Bella','Toda hermosa','Quisiera del ave','Virgencita incomparable','Diciembre alegre','Del cielo ha bajado','Los cielos, la tierra','Hermosa doncella','Eres tú pastora','El Ave María','Adiós Reina del cielo','Alabado'];
+const KEY='purisima-cantos-v1',PK='purisima-prefs-v1';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[¡!¿?,.;:«»"]/g,'').replace(/\s+/g,' ').trim().toLowerCase();
+const uid=()=>Math.random().toString(36).slice(2,9);
+let songs,prefs,cur=-1;
+function load(){try{songs=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!Array.isArray(songs))songs=BASE.map(t=>({id:uid(),t,l:''}));
+ try{prefs=JSON.parse(localStorage.getItem(PK))}catch(e){}prefs=Object.assign({fs:22,theme:''},prefs||{})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(songs))}catch(e){}}
+function saveP(){try{localStorage.setItem(PK,JSON.stringify(prefs))}catch(e){}}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('on'),2000)}
+const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>';
+function isDark(){if(prefs.theme)return prefs.theme==='dark';const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+function applyTheme(){if(prefs.theme)document.documentElement.dataset.mode=prefs.theme;else delete document.documentElement.dataset.mode;document.querySelectorAll('.theme').forEach(b=>b.innerHTML=isDark()?SUN:MOON);const m=document.querySelector('meta[name=theme-color]');}
+function toggleTheme(){prefs.theme=isDark()?'light':'dark';saveP();applyTheme()}
+function matches(s,q){if(!q)return true;const n=norm(q);return norm(s.t).includes(n)||norm(s.l).includes(n)}
+function renderGrid(){const q=$('#q').value;const list=songs.map((s,i)=>({s,i})).filter(x=>matches(x.s,q));
+ const withL=songs.filter(s=>s.l.trim()).length;$('#count').textContent=`${songs.length} cantos · ${withL} con letra`;
+ $('#grid').innerHTML=list.map(({s,i})=>`<button class="card" data-i="${i}"><span class="n">${i+1}</span><span class="ic">${ICONS[i%ICONS.length]}</span><h3>${esc(s.t)}</h3><small class="${s.l.trim()?'':'pend'}">${s.l.trim()?firstLine(s.l):'Carga el PDF del folleto'}</small></button>`).join('')||'<div class="empty">No encontré cantos con esa búsqueda.</div>';
+ document.querySelectorAll('.card').forEach(c=>c.onclick=()=>openSong(+c.dataset.i))}
+function firstLine(l){const f=l.trim().split('\n').find(x=>x.trim())||'';const w=f.replace(/^coro:\s*/i,'');return esc(w.length>34?w.slice(0,34)+'…':w)}
+function renderDrawer(){const q=$('#dq').value;$('#dl').innerHTML=songs.map((s,i)=>matches(s,q)?`<button data-i="${i}" class="${i===cur?'on':''}"><span>${i+1}</span>${esc(s.t)}</button>`:'').join('')||'<div class="empty" style="padding:20px">Sin resultados</div>';
+ document.querySelectorAll('#dl button').forEach(b=>b.onclick=()=>{openSong(+b.dataset.i);closeDrawer()})}
+function lyrHTML(l){const ps=l.trim().split(/\n\s*\n/).map(p=>{const c=/^\s*(coro|estribillo|r\/)\s*:?/i.test(p);return{c,t:c?p.replace(/^\s*(coro|estribillo|r\/)\s*:?\s*/i,''):p.trim()}});
+ const coro=ps.find(p=>p.c);let h='',seen=false;
+ ps.forEach((p,i)=>{if(p.c){seen=true;h+=`<div class="clab">Coro</div><p class="coro">${esc(p.t)}</p>`;return}
+  h+=`<p>${esc(p.t)}</p>`;
+  if(coro&&!(ps[i+1]&&ps[i+1].c))h+=`<button class="rep" aria-expanded="false"><span>↻ Coro</span><small>toca para ver</small></button><p class="coro rp" hidden>${esc(coro.t)}</p>`});
+ return h}
+function openSong(i,push=true){cur=i;const s=songs[i];document.body.classList.add('reading');
+ $('#sNum').textContent=`Canto ${i+1} de ${songs.length}`;$('#sTitle').textContent=s.t;
+ $('#sLyr').innerHTML=s.l.trim()?lyrHTML(s.l):`<div class="nolyr">Este canto todavía no tiene letra.<br>Carga el PDF del folleto desde la pantalla principal.<br><button class="btn" id="addLyr">Cargar PDF del folleto</button></div>`;
+ const al=$('#addLyr');if(al)al.onclick=()=>$('#pdfIn').click();
+ const p=songs[i-1],n=songs[i+1];$('#prev').style.visibility=p?'visible':'hidden';$('#next').style.visibility=n?'visible':'hidden';$('#prevT').textContent=p?p.t:'';$('#nextT').textContent=n?n.t:'';
+ $('#sLyr').style.setProperty('--fs',prefs.fs+'px');$('#sLyr').querySelectorAll('.rep').forEach(b=>b.onclick=()=>{const p=b.nextElementSibling;const o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',o);b.querySelector('small').textContent=o?'toca para ocultar':'toca para ver'});scrollTo(0,0);renderDrawer();
+ if(push)try{history.pushState({i},'',location.pathname+location.search+'#canto-'+(i+1))}catch(e){}}
+function goHome(push=true){document.body.classList.remove('reading');cur=-1;closeDrawer();renderGrid();if(push)try{history.pushState({},'',location.pathname+location.search)}catch(e){}}
+function openDrawer(){$('#drawer').classList.add('on');$('#shade').classList.add('on');renderDrawer();const on=document.querySelector('#dl .on');on&&on.scrollIntoView({block:'center'})}
+function closeDrawer(){$('#drawer').classList.remove('on');$('#shade').classList.remove('on')}
+let editing=null;
+function openEditor(i){editing=i;const s=i==null?{t:'',l:''}:songs[i];$('#edT').textContent=i==null?'Nuevo canto':'Editar canto';$('#edName').value=s.t;$('#edTxt').value=s.l;$('#edDel').style.display=i==null?'none':'';$('#edM').classList.add('on');setTimeout(()=>(i==null?$('#edName'):$('#edTxt')).focus(),60)}
+function closeM(id){$(id).classList.remove('on')}
+$('#edSave').onclick=()=>{const t=$('#edName').value.trim();if(!t){toast('Escribe el nombre del canto');return}
+ if(editing==null){songs.push({id:uid(),t,l:$('#edTxt').value});save();closeM('#edM');toast('Canto agregado');renderGrid();openSong(songs.length-1)}
+ else{songs[editing].t=t;songs[editing].l=$('#edTxt').value;save();closeM('#edM');toast('Canto guardado');openSong(editing,false);renderGrid()}};
+$('#edCancel').onclick=()=>closeM('#edM');
+$('#edDel').onclick=()=>{$('#cfTxt').textContent=`Se quitará «${songs[editing].t}» de tu cancionero.`;$('#cfM').classList.add('on')};
+$('#cfNo').onclick=()=>closeM('#cfM');
+$('#cfYes').onclick=()=>{songs.splice(editing,1);save();closeM('#cfM');closeM('#edM');toast('Canto eliminado');goHome()};
+
+
+const PDFJS='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/';
+function loadScript(src){return new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src=src;sc.onload=ok;sc.onerror=()=>ko(new Error('script'));document.head.appendChild(sc)})}
+async function pdfLib(){if(!window.pdfjsLib){await loadScript(PDFJS+'pdf.min.js');await loadScript(PDFJS+'pdf.worker.min.js')}return window.pdfjsLib}
+async function pdfText(file){const lib=await pdfLib();const doc=await lib.getDocument({data:await file.arrayBuffer(),disableWorker:true}).promise;const out=[];
+ const titles=new Set(songs.map(x=>norm(x.t)));
+ const toRows=its=>{const rows=[];for(const it of its){let r=rows.find(r=>Math.abs(r.y-it.y)<3);if(!r){r={y:it.y,its:[]};rows.push(r)}r.its.push(it)}rows.sort((a,b)=>b.y-a.y);rows.forEach(r=>{r.its.sort((a,b)=>a.x-b.x);r.t=r.its.map(o=>o.s).join(' ').replace(/\s+/g,' ').trim()});return rows};
+ const emit=rows=>{const g=[];for(let i=1;i<rows.length;i++)g.push(rows[i-1].y-rows[i].y);const med=g.slice().sort((a,b)=>a-b)[Math.floor(g.length/2)]||12;rows.forEach((r,i)=>{if(i&&rows[i-1].y-r.y>med*1.6)out.push('');out.push(r.t)});out.push('')};
+ for(let n=1;n<=doc.numPages;n++){const pg=await doc.getPage(n);const tc=await pg.getTextContent();const mid=(pg.view[2]-pg.view[0])/2;
+  const items=tc.items.filter(it=>it.str&&it.str.trim()).map(it=>({x:it.transform[4],y:it.transform[5],s:it.str}));
+  const all=toRows(items).filter(r=>!/^\d+$/.test(r.t));
+  let seg=[];const segs=[];for(const r of all){if(titles.has(norm(r.t))){if(seg.length)segs.push(seg);segs.push({title:r.t});seg=[]}else seg.push(r)}if(seg.length)segs.push(seg);
+  for(const sg of segs){if(sg.title){out.push(sg.title);continue}
+   const its=sg.flatMap(r=>r.its);const leftX=Math.min(...its.map(i=>i.x));
+   const L=its.filter(i=>i.x<mid-8),R=its.filter(i=>i.x>=mid-8);
+   const shared=R.filter(r=>L.some(l=>Math.abs(l.y-r.y)<3&&Math.abs(l.x-leftX)<=12)).length;
+   if(shared<3){emit(sg);continue}
+   const body=L.filter(i=>Math.abs(i.x-leftX)<=12);const bodyTop=Math.max(...body.map(i=>i.y)),bodyBot=Math.min(...body.map(i=>i.y));
+   const C=L.filter(i=>Math.abs(i.x-leftX)>12);const Ctop=C.filter(i=>i.y>bodyTop),Cbot=C.filter(i=>i.y<bodyBot),Cin=C.filter(i=>i.y<=bodyTop&&i.y>=bodyBot);
+   if(Ctop.length)emit(toRows(Ctop));emit(toRows(body.concat(Cin)));emit(toRows(R));if(Cbot.length)emit(toRows(Cbot))}}
+ return out.join('\n')}
+function distribute(text){const lines=text.replace(/\r/g,'').split('\n');const idx=new Map(songs.map((s,i)=>[norm(s.t),i]));let at=-1;const buf={};
+ for(const ln of lines){const k=norm(ln.replace(/^\s*\d+[\).-]?\s*/,''));if(k&&idx.has(k)&&idx.get(k)!==at){at=idx.get(k);buf[at]=[];continue}if(at>=0)buf[at].push(ln)}
+ let n=0;for(const [i,arr] of Object.entries(buf)){const txt=arr.join('\n').replace(/\n{3,}/g,'\n\n').replace(/^\s*\n+|\n+\s*$/g,'');if(txt.trim()){songs[i].l=txt;n++}}
+ save();renderGrid();if(cur>=0)openSong(cur,false);return n}
+$('#pdfBtn').onclick=()=>$('#pdfIn').click();
+$('#pdfIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const b=$('#pdfBtn');const old=b.textContent;b.disabled=true;b.textContent='Leyendo PDF…';
+ try{const n=distribute(await pdfText(f));toast(n?`Listo: ${n} cantos con letra`:'No encontré los nombres de los cantos en ese PDF')}catch(err){toast('No pude leer ese PDF. Prueba con «Pegar letras».')}
+ b.disabled=false;b.textContent=old};
+
+$('#editBtn').onclick=()=>openEditor(cur);
+$('#menuBtn').onclick=openDrawer;$('#closeD').onclick=closeDrawer;$('#shade').onclick=closeDrawer;
+$('#homeBtn').onclick=()=>goHome();
+$('#prev').onclick=()=>cur>0&&openSong(cur-1);$('#next').onclick=()=>cur<songs.length-1&&openSong(cur+1);
+$('#aPlus').onclick=()=>{prefs.fs=Math.min(34,prefs.fs+2);saveP();$('#sLyr').style.setProperty('--fs',prefs.fs+'px')};
+$('#aMinus').onclick=()=>{prefs.fs=Math.max(16,prefs.fs-2);saveP();$('#sLyr').style.setProperty('--fs',prefs.fs+'px')};
+document.querySelectorAll('.theme').forEach(b=>b.onclick=toggleTheme);
+$('#q').oninput=renderGrid;$('#dq').oninput=renderDrawer;
+document.querySelectorAll('.modal').forEach(m=>m.onclick=e=>{if(e.target===m)m.classList.remove('on')});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();document.querySelectorAll('.modal.on').forEach(m=>m.classList.remove('on'))}});
+function route(){const m=/^#canto-(\d+)$/.exec(location.hash);if(m&&songs[+m[1]-1])openSong(+m[1]-1,false);else goHome(false)}
+addEventListener('popstate',route);addEventListener('hashchange',route);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);new MutationObserver(applyTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+let sx=null;$('#reader').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;if(sx<24)openDrawer()},{passive:true});
+load();applyTheme();renderGrid();route();
+}
+</script>
+</body>
+</html>
