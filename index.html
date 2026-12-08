@@ -231,7 +231,7 @@ function renderGrid(){const has=songs.some(x=>x.l.trim());$('#stale').hidden=!(h
 function firstLine(l){const f=l.trim().split('\n').find(x=>x.trim())||'';const w=f.replace(/^coro:\s*/i,'');return esc(w.length>34?w.slice(0,34)+'…':w)}
 function renderDrawer(){const q=$('#dq').value;$('#dl').innerHTML=songs.map((s,i)=>matches(s,q)?`<button data-i="${i}" class="${i===cur?'on':''}"><span>${i+1}</span>${esc(s.t)}</button>`:'').join('')||'<div class="empty" style="padding:20px">Sin resultados</div>';
  document.querySelectorAll('#dl button').forEach(b=>b.onclick=()=>{openSong(+b.dataset.i);closeDrawer()})}
-function lyrHTML(l){const ps=l.trim().split(/\n\s*\n/).map(p=>{const c=/^\s*(coro|estribillo|r\/)\s*:?/i.test(p);return{c,t:c?p.replace(/^\s*(coro|estribillo|r\/)\s*:?\s*/i,''):p.trim()}});
+function lyrHTML(l){const ps=l.trim().split(/\n\s*\n/).flatMap(p=>p.split(/\n(?=\s*(?:coro|estribillo)\s*:)/i)).map(p=>{const c=/^\s*(coro|estribillo|r\/)\s*:?/i.test(p);return{c,t:c?p.replace(/^\s*(coro|estribillo|r\/)\s*:?\s*/i,''):p.trim()}});
  const coro=ps.find(p=>p.c);let h='',seen=false;
  ps.forEach((p,i)=>{if(p.c){seen=true;h+=`<div class="clab">Coro</div><p class="coro">${esc(p.t)}</p>`;return}
   h+=`<p>${esc(p.t)}</p>`;
